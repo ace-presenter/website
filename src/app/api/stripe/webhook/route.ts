@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { verifyStripeWebhook } from "@/lib/stripe";
 import { revokeLicenseAtGateway } from "@/lib/gateway";
 import { grantEntitlement, revokeEntitlement } from "@/lib/grants";
+import { subscriptionEnd } from "@/lib/subscriptionEnd";
 
 /**
  * POST /api/stripe/webhook
@@ -25,6 +26,8 @@ interface StripeSub {
   status?: string;
   customer?: string;
   current_period_end?: number;
+  cancel_at?: number | null;
+  items?: { data?: Array<{ current_period_end?: number | null }> };
   metadata?: Record<string, string>;
 }
 
@@ -98,7 +101,7 @@ export async function POST(req: Request): Promise<Response> {
       status: active ? "active" : (sub.status ?? "inactive"),
       stripeCustomerId: sub.customer ?? null,
       stripeSubscriptionId: sub.id ?? null,
-      periodEnd: sub.current_period_end ?? null,
+      periodEnd: subscriptionEnd(sub),
     });
     return NextResponse.json({ received: true, granted, product, tier, active });
   }
