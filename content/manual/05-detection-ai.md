@@ -172,6 +172,35 @@ macOS offers a broader list (~30 languages, each with bias metadata); **Windows 
 
 ---
 
+## Moving through a reading by voice
+
+**What it does.** *(both)* With a verse on screen, the preacher can move the reading by saying where to go, with no one touching the keyboard. ACE understands this in **English only** for now; other languages come in a later update.
+
+**Always on, while detection listens for scripture (Auto or Bible).** These phrases name a verse by its distance from the one on screen. ACE moves there the same way it would for a spoken "verse 9".
+
+| Say | Where the reading goes |
+|---|---|
+| "the next verse", "the verse after that" | The next verse |
+| "the previous verse", "the verse before that" | The verse before |
+| "skip two verses", "jump ahead two verses", "go down two verses", "forward two verses", "two verses later" | Two verses on |
+| "go back two verses", "go up two verses", "two verses back", "two verses earlier" | Two verses back |
+| "the verse after next" | Two verses on |
+| "the next two verses", "two more verses" | The next verse, and the reading carries on from there |
+| "the next chapter", "the previous chapter", "back two chapters" | The chapter is offered as a suggestion, not shown |
+
+Any number up to ten works, for example "skip three verses" or "go back five verses". A verse move stays inside the chapter on screen.
+
+**Looser phrases: Detection Settings ▸ Spoken Verse Navigation ▸ "Let the preacher move the reading" (default off).** With it on, these move a live reading by one verse:
+
+- **One verse on:** "next verse", "read on", "keep reading", "keep going", "carry on", "carry on reading", "continue reading", "let's continue", "on to the next one", "go to the next verse", "look at the next verse"
+- **One verse back:** "previous verse", "go back a verse", "back a verse", "back up a verse", "one verse back", "the verse before this"
+
+**Why those are opt-in.** Words like "carry on" and "keep going" also come up in ordinary preaching. They only count while a reading is live, and only when you have turned them on.
+
+**What doesn't move it.** Quoting the passage leaves the reading where it is: "the verse says…", "this verse says…", "that same verse". Saying "next verse" twice in quick succession moves two verses: each one counts once.
+
+---
+
 ## Lyric matching & song identification
 
 **What it does.** Works out which song is being sung, then matches the live transcript against its lyrics and advances the slide when confidence is high enough.
