@@ -83,6 +83,7 @@ const SOCIAL_ICON: Record<string, React.ReactNode> = {
     </>
   ),
   X: <path d="M4 4l16 16M20 4L4 20" />,
+  Facebook: <path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21M6 10.5h8" />,
 };
 
 export default function Footer() {
