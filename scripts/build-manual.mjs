@@ -1,32 +1,25 @@
 // Regenerates src/app/manual/manual.generated.ts from content/manual/*.md.
 // Run locally after editing the manual: `node scripts/build-manual.mjs`
-// (requires pandoc). The generated module is committed so Vercel needs no pandoc.
+// (requires pandoc). The generated module is committed so the deploy needs no pandoc.
 import { execSync } from 'child_process';
-import { writeFileSync } from 'fs';
+import { writeFileSync, readdirSync, readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = resolve(root, 'content/manual');
 
-const files = [
-  ['README.md', 'Overview', ''],
-  ['01-getting-started.md', 'Getting Started', '1'],
-  ['02-service-and-cues.md', 'Cues & Running Order', '2'],
-  ['03-songs-and-arrangements.md', 'Songs & Arrangements', '3'],
-  ['04-scripture.md', 'Scripture', '4'],
-  ['05-detection-ai.md', 'Detection & Auto-Follow', '5'],
-  ['06-media.md', 'Media', '6'],
-  ['07-themes-looks-overlays.md', 'Themes, Looks & Overlays', '7'],
-  ['08-outputs-and-screens.md', 'Outputs & Screens', '8'],
-  ['09-streaming-and-audio.md', 'Streaming & Audio', '9'],
-  ['10-remote-control.md', 'The Phone Remote', '10'],
-  ['11-preferences-shortcuts.md', 'Preferences & Shortcuts', '11'],
-  ['12-following-by-voice.md', 'Following by Voice', '12'],
-  ['appendix-a-platform-differences.md', 'A · Platform Differences', 'A'],
-  ['appendix-b-keyboard-shortcuts.md', 'B · Keyboard Shortcuts', 'B'],
-  ['appendix-c-dependencies.md', 'C · Dependencies', 'C'],
-];
+// The chapters are whatever is in content/manual (written by
+// scripts/help-to-manual.mjs from the app's Help): README first, then the
+// numbered chapters in order. The title is each file's "# " heading.
+const files = readdirSync(dir)
+  .filter((f) => f.endsWith('.md'))
+  .map((fn) => {
+    const h1 = (readFileSync(resolve(dir, fn), 'utf8').match(/^#\s+(.+?)\s*$/m) || [])[1] || fn;
+    const n = fn.match(/^(\d{1,2})-/);
+    return [fn, /^readme\.md$/i.test(fn) ? 'Overview' : h1, /^readme\.md$/i.test(fn) ? '' : n ? String(parseInt(n[1], 10)) : 'A'];
+  })
+  .sort((x, y) => (x[2] === '' ? -1 : y[2] === '' ? 1 : Number(x[2]) - Number(y[2])));
 const anchor = (fn) => 'sec-' + fn.replace(/\.md$/, '');
 
 // The manual is framed like an ACE run-of-show: each chapter is a "cue".
@@ -37,7 +30,7 @@ let html = '';
 for (const [fn, , num] of files) {
   let frag = execSync(`pandoc --from gfm --to html5 "${dir}/${fn}"`, { encoding: 'utf8', maxBuffer: 1e7 });
   frag = frag.replace(/href="([0-9a-zA-Z-]+)\.md(#[^"]*)?"/g, (_m, base) => `href="#sec-${base}"`);
-  if (fn === 'README.md') frag = frag.replace(/<h2[^>]*>Table of contents<\/h2>[\s\S]*?<\/ul>/i, '');
+  if (fn === 'README.md') frag = frag.replace(/<h2[^>]*>(Table of contents|Contents)<\/h2>[\s\S]*?<\/ul>/i, '');
   const cue = `<div class="doc-cue"><span class="cue-rule" aria-hidden="true"></span><span class="cue-tag">${cueLabel(num)}</span></div>`;
   html += `<section id="${anchor(fn)}" class="doc" data-num="${num}">\n${cue}\n${frag}\n</section>\n`;
 }
