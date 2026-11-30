@@ -53,7 +53,7 @@ export default function FooterSignup() {
           type="email"
           required
           autoComplete="email"
-          placeholder="you@church.org"
+          placeholder="you@example.com"
           aria-label="Email address"
           value={email}
           onChange={(e) => setEmail(e.target.value)}

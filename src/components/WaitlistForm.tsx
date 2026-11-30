@@ -121,7 +121,7 @@ export default function WaitlistForm({
           type="email"
           required
           autoComplete="email"
-          placeholder="you@church.org"
+          placeholder="you@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="w-full rounded-full border border-[#262626] bg-[#161616] px-5 py-3 text-sm text-white placeholder-[#666] outline-none transition focus:border-[#3A3A3A]"
