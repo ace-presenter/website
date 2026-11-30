@@ -82,7 +82,8 @@ export const PRICING: ProductPricing[] = [
         tier: "free",
         cta: "get-started",
         ctaLabel: "Download free",
-        ctaHref: "/api/download?platform=mac-arm64",
+        // No platform: /api/download picks Mac or Windows from the browser.
+        ctaHref: "/api/download",
         features: [
           "Unlimited songs, slides, cues and public-domain Bibles",
           "One audience screen, on a display or over NDI",

@@ -57,7 +57,7 @@ export default function SegmentLanding(props: SegmentLandingProps) {
         product="presenter"
         title={props.ctaTitle}
         sub={`Mac and Windows. Free to start; Pro from $${proMonthly()} a month.`}
-        primary={{ href: "/api/download?platform=mac-arm64", label: "Download for Mac" }}
+        primary={{ href: "/api/download", label: "Download ACE" }}
         secondary={{ href: "/pricing", label: "View pricing" }}
       />
       <Footer />
