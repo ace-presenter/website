@@ -47,6 +47,8 @@ export default function SuiteHome() {
         <Nav />
         <SpatialHero
           eyebrow="New · ACE Presenter 3.0 · Mac + Windows"
+          primary={{ href: "/api/download?platform=mac-arm64", label: "Download for Mac" }}
+          extra={{ href: "/api/download?product=presenter&platform=win", label: "Download for Windows" }}
           note={<>Free to start · Pro from ${proMonthly()} a month · macOS 14+ · Windows 10+</>}
         />
         <LogoMarquee
