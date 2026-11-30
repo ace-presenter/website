@@ -96,6 +96,10 @@ export async function GET(req: NextRequest) {
       "metadata[product]": product,
       "metadata[tier]": resolved.tier,
       "metadata[seats]": String(seats),
+      // Partner codes (operator, 30 Nov 2026): networks get 20% off the first year, and a
+      // referral code gives the buyer 10% off. Codes are made in the Stripe dashboard; Stripe's
+      // page shows an "Add promotion code" box. The grant never reads the amount paid.
+      allow_promotion_codes: "true",
     };
 
     if (resolved.seats) {
