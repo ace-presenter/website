@@ -3,10 +3,12 @@
  *
  * Rendered once in the root layout so every page carries the brand entity.
  * Organization ties the name, logo, and contact to a single knowledge-graph
- * node; WebSite names the site. No `sameAs` — we have no public social profiles
- * to point at yet, and inventing them would be wrong. No SearchAction — there is
- * no on-site search endpoint to declare.
+ * node; WebSite names the site. `sameAs` lists the real social profiles
+ * (src/lib/social.ts). No SearchAction — there is no on-site search endpoint
+ * to declare.
  */
+
+import { SOCIAL } from "@/lib/social";
 
 const SITE = "https://www.ace-presenter.app";
 
@@ -29,6 +31,7 @@ export default function SiteJsonLd() {
           email: "hello@ace-presenter.app",
           contactType: "customer support",
         },
+        sameAs: SOCIAL.map((s) => s.href),
       },
       {
         "@type": "WebSite",

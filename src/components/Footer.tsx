@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import FooterSignup from "@/components/sections/FooterSignup";
+import { SOCIAL } from "@/lib/social";
 
 /**
  * ACE Suite — global footer.
@@ -64,6 +65,26 @@ const COLUMNS: {
   },
 ];
 
+
+/** Small line icons for the social row (24×24, stroke = currentColor). */
+const SOCIAL_ICON: Record<string, React.ReactNode> = {
+  Instagram: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </>
+  ),
+  TikTok: <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.4 5 4.6" />,
+  YouTube: (
+    <>
+      <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+      <path d="M10.5 9.5v5l4.2-2.5z" fill="currentColor" />
+    </>
+  ),
+  X: <path d="M4 4l16 16M20 4L4 20" />,
+};
+
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-[#1A1A1A] px-6 sm:px-10 pt-14 pb-10 text-sm text-[#C4C4C4]">
@@ -94,6 +115,25 @@ export default function Footer() {
               The suite that listens to the room — live presentation, planning,
               and post-production tools built to work together.
             </p>
+            <ul className="mt-1 flex items-center gap-2" aria-label="ACE on social media">
+              {SOCIAL.map((x) => (
+                <li key={x.name}>
+                  <a
+                    href={x.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`ACE on ${x.name}`}
+                    title={`${x.name} · @acepresenterapp`}
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#888] transition hover:border-white/30 hover:text-white"
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      {SOCIAL_ICON[x.name]}
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="font-mono text-[10px] tracking-[0.15em] text-[#666]">@acepresenterapp</p>
           </div>
 
           {COLUMNS.map((col) => (

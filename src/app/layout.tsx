@@ -90,6 +90,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@AcePresenterapp",
+    creator: "@AcePresenterapp",
     title: "ACE — Agentic Cue Experience",
     description: "ACE listens, you present. AI-powered live presentation.",
   },
