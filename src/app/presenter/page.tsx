@@ -28,6 +28,7 @@ import {
   LogoMarquee,
   FeatureBento,
   CTABand,
+  WalkthroughVideo,
 } from "@/components/sections";
 import { fetchPresenterVersions, type PresenterVersions } from "@/lib/appcast";
 
@@ -106,6 +107,7 @@ export default async function PresenterPage() {
           className="border-white/[0.06]"
         />
       </ProductTheme>
+      <WalkthroughVideo />
       <WhatsNewBento />
       <SpatialAudioDemo />
       <TryItSection lede="Type what someone on stage would say — a line of a hymn, a Bible reference, “next slide” — and the right cue goes live, exactly the way it does in a real service." />

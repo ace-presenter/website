@@ -16,3 +16,4 @@ export { default as ProductShowcase } from "./ProductShowcase";
 export { default as ComingSoonCard } from "./ComingSoonCard";
 export { default as FooterSignup } from "./FooterSignup";
 export { default as TocSpy } from "./TocSpy";
+export { default as WalkthroughVideo } from "./WalkthroughVideo";

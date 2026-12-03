@@ -23,6 +23,7 @@ import {
   LogoMarquee,
   CTABand,
   ProductShowcase,
+  WalkthroughVideo,
 } from "@/components/sections";
 
 export const metadata: Metadata = {
@@ -70,6 +71,7 @@ export default function SuiteHome() {
           ]}
           className="border-b border-white/[0.06]"
         />
+        <WalkthroughVideo />
         <WhatsNewBento />
         <SpatialAudioDemo />
         <StatsBand
