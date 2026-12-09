@@ -170,7 +170,7 @@ export default function Footer() {
         <div className="mt-12 flex flex-col gap-6 border-t border-[#1A1A1A] pt-8 sm:flex-row sm:items-center sm:justify-between">
           <FooterSignup />
           <p className="text-[11px] text-[#666]">
-            © 2026 Rainbow Kreativ · Made for the people who run the room.
+            © 2026 Rainbow Kreativ Limited (Registered in England &amp; Wales, No. 15262818 · 8 Lowry Way, Rochdale, OL11 2BE) · Made for the people who run the room.
           </p>
         </div>
       </div>

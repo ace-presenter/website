@@ -13,16 +13,29 @@ export const metadata = { title: "Privacy — ACE" };
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" updated="Last updated: December 1, 2026 · Finalized Enforcement Edition">
+    <LegalPage title="Privacy Policy" updated="Last updated: December 9, 2026 · Finalized Enforcement Edition">
       <Meta>
         <p>
-          <strong className="text-white">Data Controller:</strong> Rainbow Kreativ
+          <strong className="text-white">Data Controller:</strong> Rainbow Kreativ Limited
           (&ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;)
         </p>
         <p>
           <strong className="text-white">Contact:</strong> <Mail />
         </p>
       </Meta>
+
+      <Section title="Legal Entity &amp; Operator">
+        <P>
+          ACE Presenter, ACE Remote, ACE Schedule, and ACE Editors&rsquo; Notes
+          (&ldquo;ACE&rdquo;) are developed and operated by{" "}
+          <strong className="text-white">Rainbow Kreativ Limited</strong>, a
+          private limited company registered in England and Wales under Company
+          Number <strong className="text-white">15262818</strong>, with its
+          registered office at 8 Lowry Way, Manchester, Rochdale, United
+          Kingdom, OL11 2BE. For legal or compliance inquiries, contact{" "}
+          <Mail />.
+        </P>
+      </Section>
 
       <P>
         At ACE (Agentic Cue Experience), we design tools built for real-world
