@@ -241,7 +241,7 @@ export default function LyricsFollowDemo() {
                 <button
                   type="button"
                   onClick={play}
-                  aria-label={phase === "ended" ? "Watch again" : "Play with sound"}
+                  aria-label="Play with sound"
                   className="group absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-black/20"
                 >
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-[#FF3B4F] to-[#C8102E] text-white shadow-[0_10px_40px_-8px_rgba(232,24,58,0.8)] transition group-hover:scale-105">
@@ -250,7 +250,7 @@ export default function LyricsFollowDemo() {
                     </svg>
                   </span>
                   <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/60">
-                    {phase === "ended" ? "Watch again" : "Play with sound"}
+                    Play with sound
                   </span>
                 </button>
               )}

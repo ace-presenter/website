@@ -15,9 +15,9 @@ import { useCalmMotion } from "./useFitScale";
  *   red ("Can't keep up") and the others are untouched; 60 fps.
  * - 21 interface languages, 12 new; Igbo/Hausa/Swahili beta; machine
  *   translated (so never "professionally translated").
- * - Smarter Bible listening; Ask ACE slide layouts; room zones with tone
- *   (low cut, bass, middle, treble ±12 dB); PowerPoint every plan, Keynote
+ * - Smarter Bible listening; Ask ACE slide layouts; PowerPoint every plan, Keynote
  *   and PDF on Pro; stays awake while listening (lid open, plugged in).
+ * Room zones (Venues) are held from marketing until 3.1, so no tile for them.
  * No accuracy numbers here, no platform names beyond the facts.
  * Tiles only animate while on screen.
  */
@@ -38,7 +38,7 @@ export default function WhatsNewBento() {
             Built for the <span className="font-serif font-normal italic text-[#FF4D5E]">whole</span> service.
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#B8B8BE] sm:text-lg">
-            Streaming, scripture, languages, rooms and slides. The parts of Sunday that used to need another person.
+            Streaming, scripture, languages and slides. The parts of Sunday that used to need another person.
           </p>
         </div>
 
@@ -55,10 +55,7 @@ export default function WhatsNewBento() {
           <Card className="md:col-span-2" eyebrow="Ask ACE" title="Describe the slide. Pick a layout." body="Ask ACE drafts slides from a sentence. Trying another layout doesn't use up a draft.">
             <AskDemo />
           </Card>
-          <Card eyebrow="Room zones" title="Every room, its own sound." body="Low cut, bass, middle and treble for each zone, saved with the venue.">
-            <ZonesDemo />
-          </Card>
-          <Card eyebrow="Presentations" title="Bring your own decks." body="PowerPoint on every plan. Keynote and PDF too, on Pro.">
+          <Card className="md:col-span-2" eyebrow="Presentations" title="Bring your own decks." body="PowerPoint on every plan. Keynote and PDF too, on Pro.">
             <DecksDemo />
           </Card>
           <Card eyebrow="Stays awake" title="Nobody at the desk? Still on." body="ACE keeps the computer and screens awake while it's listening. Keep a laptop plugged in, lid open.">
@@ -290,62 +287,6 @@ function Sparkle() {
       <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" />
       <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" opacity=".6" />
     </svg>
-  );
-}
-
-/* ─── Room zones: one tone curve per room ─── */
-const ZONES = [
-  { name: "Main hall", g: [-2, 3, 0, 2] },
-  { name: "Overflow", g: [-8, 6, 2, -3] },
-  { name: "Lobby", g: [-12, -4, 5, 4] },
-];
-function ZonesDemo() {
-  const { ref, n } = useTick(1600);
-  const z = ZONES[n % ZONES.length];
-  // low cut, bass shelf, middle bell, treble shelf → a smooth path
-  const pts = [0, 0.18, 0.5, 0.85, 1].map((x, i) => {
-    const g = i === 0 ? z.g[0] : z.g[Math.min(3, i - 1)];
-    return [x * 280, 60 - g * 3.4];
-  });
-  const d = `M${pts[0][0]},${pts[0][1]} ` + pts.slice(1).map((p, i) => {
-    const prev = pts[i];
-    const cx = (prev[0] + p[0]) / 2;
-    return `C${cx},${prev[1]} ${cx},${p[1]} ${p[0]},${p[1]}`;
-  }).join(" ");
-  return (
-    <div ref={ref} className="flex h-full flex-col justify-center">
-      <div className="flex gap-1.5">
-        {ZONES.map((zz) => (
-          <span
-            key={zz.name}
-            className={`rounded-full px-3 py-1 text-[11px] transition ${
-              zz === z ? "bg-[#E8183A] text-white" : "bg-white/[0.06] text-white/50"
-            }`}
-          >
-            {zz.name}
-          </span>
-        ))}
-      </div>
-      <svg viewBox="0 -10 280 140" className="mt-4 w-full" aria-hidden>
-        {[0, 30, 60, 90, 120].map((y) => (
-          <line key={y} x1="0" x2="280" y1={y} y2={y} stroke="rgba(255,255,255,0.06)" />
-        ))}
-        <line x1="0" x2="280" y1="60" y2="60" stroke="rgba(255,255,255,0.15)" strokeDasharray="3 4" />
-        <path d={`${d} L280,130 L0,130 Z`} fill="url(#zfill)" style={{ transition: "d 700ms cubic-bezier(0.16,1,0.3,1)" }} />
-        <path d={d} fill="none" stroke="#FF3B4F" strokeWidth="2.5" style={{ transition: "d 700ms cubic-bezier(0.16,1,0.3,1)" }} />
-        <defs>
-          <linearGradient id="zfill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="rgba(255,59,79,0.35)" />
-            <stop offset="1" stopColor="rgba(255,59,79,0)" />
-          </linearGradient>
-        </defs>
-        {["Low", "Bass", "Mid", "Treble"].map((l, i) => (
-          <text key={l} x={20 + i * 76} y="128" className="fill-white/30 font-mono" fontSize="9">
-            {l}
-          </text>
-        ))}
-      </svg>
-    </div>
   );
 }
 
