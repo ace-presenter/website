@@ -7,6 +7,7 @@ import SchemaJsonLd from "@/components/SchemaJsonLd";
 import SpatialHero from "@/components/spatial/SpatialHero";
 import WhatsNewBento from "@/components/spatial/WhatsNewBento";
 import LyricsFollowDemo from "@/components/spatial/LyricsFollowDemo";
+import LooksDemo from "@/components/spatial/LooksDemo";
 import RemoteTeaser from "@/components/spatial/RemoteTeaser";
 import { proMonthly } from "@/lib/pricing";
 import {
@@ -74,6 +75,7 @@ export default function SuiteHome() {
         <WalkthroughVideo />
         <WhatsNewBento />
         <LyricsFollowDemo />
+        <LooksDemo />
         <StatsBand
           stats={[
             { text: "0", label: "Clicks to advance" },
