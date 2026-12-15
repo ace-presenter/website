@@ -8,6 +8,7 @@ import SpatialHero from "@/components/spatial/SpatialHero";
 import WhatsNewBento from "@/components/spatial/WhatsNewBento";
 import LyricsFollowDemo from "@/components/spatial/LyricsFollowDemo";
 import LooksDemo from "@/components/spatial/LooksDemo";
+import PlanFinder from "@/components/spatial/PlanFinder";
 import RemoteTeaser from "@/components/spatial/RemoteTeaser";
 import { proMonthly } from "@/lib/pricing";
 import {
@@ -90,6 +91,7 @@ export default function SuiteHome() {
         <Rooms />
         <SuiteWhy />
         <PricingTeaser />
+        <PlanFinder />
         <CTABand
           eyebrow="Get started"
           title={

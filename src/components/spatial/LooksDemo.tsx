@@ -210,8 +210,9 @@ export default function LooksDemo() {
           </Screen>
         </div>
         <p className="mt-5 text-[11px] leading-relaxed text-[#5F5F67]">
-          Looks, the stage screen and the theme editor are on Pro and Venue. Free has one audience screen. A Look can
-          also hide a layer on one screen, like the words on the stream in Clean feed.
+          Looks, the stage screen and the theme editor are on Pro and Venue; lyrics as a lower third on the stream
+          are on Venue. Free has one audience screen. A Look can also hide a layer on one screen, like the words on
+          the stream in Clean feed.
         </p>
       </div>
     </section>

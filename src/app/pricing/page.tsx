@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import PricingTable from "@/components/PricingTable";
 import PresenterPlanComparison from "@/components/PresenterPlanComparison";
 import ShaderStage from "@/components/spatial/ShaderStage";
+import PlanFinder from "@/components/spatial/PlanFinder";
 import { ScrollReveal, ScrollStagger, ScrollItem, SuiteAccent } from "@/components/motion";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function PricingPage() {
       <div className="relative z-10 flex flex-1 flex-col">
         <Nav />
         <PricingHero />
+        <PlanFinder />
         <PricingTable />
         <PresenterPlanComparison />
         <FAQ />

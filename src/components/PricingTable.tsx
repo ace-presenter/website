@@ -315,6 +315,7 @@ export default function PricingTable() {
         <div className="space-y-20">
           {PRICING.map((prod) => (
             <ProductTheme key={prod.key} product={prod.key as ProductKey}>
+              <span id={prod.key} aria-hidden className="block scroll-mt-28" />
               <ScrollReveal>
                 <div className="flex items-baseline gap-3 mb-2">
                   <Link
