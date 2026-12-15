@@ -13,6 +13,7 @@ import WhatsNewBento from "@/components/spatial/WhatsNewBento";
 import LyricsFollowDemo from "@/components/spatial/LyricsFollowDemo";
 import LooksDemo from "@/components/spatial/LooksDemo";
 import PlanFinder from "@/components/spatial/PlanFinder";
+import AskAceDemo from "@/components/spatial/AskAceDemo";
 import RemoteTeaser from "@/components/spatial/RemoteTeaser";
 import { PRICING, proMonthly } from "@/lib/pricing";
 import { TryItSection, TourSection } from "@/components/demo/DemoSections";
@@ -113,6 +114,7 @@ export default async function PresenterPage() {
       <WhatsNewBento />
       <LyricsFollowDemo />
       <LooksDemo />
+      <AskAceDemo />
       <TryItSection lede="Type what someone on stage would say — a line of a hymn, a Bible reference, “next slide” — and the right cue goes live, exactly the way it does in a real service." />
       <PropresenterMigration />
       <Capabilities />
