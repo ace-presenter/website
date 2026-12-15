@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import SchemaJsonLd from "@/components/SchemaJsonLd";
 import SpatialHero from "@/components/spatial/SpatialHero";
 import WhatsNewBento from "@/components/spatial/WhatsNewBento";
-import SpatialAudioDemo from "@/components/spatial/SpatialAudioDemo";
+import LyricsFollowDemo from "@/components/spatial/LyricsFollowDemo";
 import RemoteTeaser from "@/components/spatial/RemoteTeaser";
 import { proMonthly } from "@/lib/pricing";
 import {
@@ -73,7 +73,7 @@ export default function SuiteHome() {
         />
         <WalkthroughVideo />
         <WhatsNewBento />
-        <SpatialAudioDemo />
+        <LyricsFollowDemo />
         <StatsBand
           stats={[
             { text: "0", label: "Clicks to advance" },

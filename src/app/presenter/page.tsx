@@ -10,7 +10,7 @@ import ManualBanner from "@/components/ManualBanner";
 import MagneticButton from "@/components/MagneticButton";
 import SpatialHero from "@/components/spatial/SpatialHero";
 import WhatsNewBento from "@/components/spatial/WhatsNewBento";
-import SpatialAudioDemo from "@/components/spatial/SpatialAudioDemo";
+import LyricsFollowDemo from "@/components/spatial/LyricsFollowDemo";
 import RemoteTeaser from "@/components/spatial/RemoteTeaser";
 import { PRICING, proMonthly } from "@/lib/pricing";
 import { TryItSection, TourSection } from "@/components/demo/DemoSections";
@@ -109,7 +109,7 @@ export default async function PresenterPage() {
       </ProductTheme>
       <WalkthroughVideo />
       <WhatsNewBento />
-      <SpatialAudioDemo />
+      <LyricsFollowDemo />
       <TryItSection lede="Type what someone on stage would say — a line of a hymn, a Bible reference, “next slide” — and the right cue goes live, exactly the way it does in a real service." />
       <PropresenterMigration />
       <Capabilities />
