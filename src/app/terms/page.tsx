@@ -12,7 +12,7 @@ export const metadata = { title: "Terms — ACE" };
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms of Service" updated="Last updated: May 4, 2026 · Finalized Enforcement Edition">
+    <LegalPage title="Terms of Service" updated="Last updated: December 16, 2026 · Finalized Enforcement Edition">
       <Meta>
         <p>
           <strong className="text-white">Contracting Entity:</strong> Rainbow
@@ -206,7 +206,16 @@ export default function Terms() {
             pause future renewals at the conclusion of your active billing period.
           </P>
         </SubSection>
-        <SubSection title="C. Chargebacks and Payment Disputes">
+        <SubSection title="C. Price Changes">
+          <P>
+            We may change the price of a paid subscription. If a change affects
+            a subscription you already hold, we will email you at least 30 days
+            before it takes effect, and it will only apply from your next renewal
+            on or after that date. You can cancel at any time before then from
+            your account dashboard, and you will not be charged the new price.
+          </P>
+        </SubSection>
+        <SubSection title="D. Chargebacks and Payment Disputes">
           <P>
             You agree to reach out directly to our compliance desk at <Mail /> to
             resolve any billing questions or discrepancies before initiating a
